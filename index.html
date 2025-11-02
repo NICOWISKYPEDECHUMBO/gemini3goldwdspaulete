@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leitor OCR de PDFs v4</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Leitor OCR de Documentos v4</h1>
+        <p>Carregue até 50 arquivos PDF para extrair o texto.</p>
+    </header>
+
+    <main>
+        <div class="container-upload">
+            <h2>1. Carregar Documentos</h2>
+
+            <div class="config-ocr">
+                <label for="psm-select">Modo de Leitura (PSM):</label>
+                <select id="psm-select" title="Escolha o modo de layout do Tesseract. 'Auto' é o padrão. Tente 'Bloco Único' (PSM 6) ou 'Texto Esparso' para documentos difíceis.">
+                    <option value="3" selected>Auto (Padrão)</option>
+                    <option value="4">Coluna Única</option>
+                    <option value="6">Bloco Único (PSM 6)</option>
+                    <option value="11">Texto Esparso (Recibos)</option>
+                    <option value="12">Texto Esparso (OCR)</option>
+                </select>
+            </div>
+            
+            <input type="file" id="pdf-input" multiple accept=".pdf">
+            <label for="pdf-input" class="upload-button">Selecionar Arquivos</label>
+            <div id="status">Nenhum arquivo selecionado.</div>
+        </div>
+
+        <div class="container-processamento">
+            <div class="coluna-arquivos">
+                <h2>2. Fila de Processamento</h2>
+                <input type="text" id="filtro-arquivos" placeholder="Filtrar arquivos por nome...">
+                
+                <button id="btn-limpar-lista" class="btn-limpar-lista">Limpar Lista de Arquivos</button>
+                
+                <ul id="lista-arquivos">
+                    </ul>
+            </div>
+
+            <div class="coluna-extracao">
+                <h2>3. Texto Extraído</h2>
+                <div id="nome-arquivo-ativo">Selecione um arquivo para ver o texto.</div>
+                <div id="texto-extraido" contenteditable="false" title="Selecione o texto aqui e clique no campo da tabela.">
+                    <p class="placeholder">O texto do documento selecionado aparecerá aqui após o processamento...</p>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="container-tabela-manual">
+            <h2>Tabela de Colagem Manual</h2>
+            <p>Selecione um texto na "Área de Extração" e clique em uma célula para colar.</p>
+            
+            <table id="tabela-dados-manual">
+                <thead>
+                    <tr>
+                        <th contenteditable="true">Informação 1</th>
+                        <th contenteditable="true">Informação 2</th>
+                        <th contenteditable="true">Informação 3</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td contenteditable="true"></td>
+                        <td contenteditable="true"></td>
+                        <td contenteditable="true"></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="controles-tabela">
+                <button id="btn-add-linha-manual">+ Adicionar Linha</button>
+                <button id="btn-add-coluna-manual">+ Adicionar Coluna</button>
+            </div>
+            <div class="controles-tabela">
+                <button id="btn-copiar-tabela-manual">Copiar Tabela (CSV)</button>
+                <button id="btn-limpar-tabela-manual">Limpar Tabela</button>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="container-extracao-auto">
+            <h2>Extração Automática (Template)</h2>
+            <p>Defina suas colunas e padrões de busca (Regex). A extração será executada no **arquivo selecionado acima**.</p>
+            
+            <div class="controles-template">
+                <input type="text" id="template-nome-coluna" placeholder="Nome da Coluna (Ex: CPF)">
+                <input type="text" id="template-regex" placeholder="Padrão de Busca (Regex) (Ex: \d{3}\.\d{3}\.\d{3}-\d{2})">
+                <button id="btn-add-template-coluna">+ Adicionar Coluna ao Template</button>
+            </div>
+
+            <table id="tabela-automatica">
+                <thead>
+                    </thead>
+                <tbody>
+                    </tbody>
+            </table>
+
+            <div class="controles-tabela">
+                <button id="btn-executar-extracao">Executar Extração</button>
+                <button id="btn-limpar-tabela-auto">Limpar Tabela Automática</button>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.11.338/pdf.min.js"></script>
+    <script src='https://cdn.jsdelivr.net/npm/tesseract.js@2.1.5/dist/tesseract.min.js'></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
